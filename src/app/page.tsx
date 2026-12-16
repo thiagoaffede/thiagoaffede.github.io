@@ -103,9 +103,9 @@ const experience = [
   },
   {
     role: "Auxiliar de sistemas",
-    place: "Shopping",
+    place: "Bahía Blanca Plaza Shopping",
     when: "",
-    desc: "Soporte a usuarios, mantenimiento de equipos y redes.",
+    desc: "Soporte a usuarios, mantenimiento de equipos y redes. También desarrollé herramientas internas.",
   },
 ];
 
