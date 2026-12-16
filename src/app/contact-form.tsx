@@ -19,11 +19,17 @@ export default function ContactForm() {
     data.append("_captcha", "false");
     data.append("_subject", "Nuevo mensaje desde el portfolio");
 
+    // FormSubmit a veces tarda mucho: si no responde en 15 s cortamos y mostramos el error
+    // en vez de dejar el botón en "Enviando..." indefinidamente.
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+
     try {
       const res = await fetch("https://formsubmit.co/ajax/thiagoaffede@hotmail.com", {
         method: "POST",
         headers: { Accept: "application/json" },
         body: data,
+        signal: controller.signal,
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setFormState("sent");
@@ -31,6 +37,8 @@ export default function ContactForm() {
       setTimeout(() => setFormState("idle"), 5000);
     } catch {
       setFormState("error");
+    } finally {
+      clearTimeout(timeout);
     }
   };
 
