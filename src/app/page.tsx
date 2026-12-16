@@ -38,8 +38,7 @@ const projects: Project[] = [
     tags: ["React", "Node.js", "Express", "PostgreSQL", "Supabase", "Tailwind"],
     icon: "🐾",
     status: "En producción",
-    site: "https://seccioncanes.com",
-    repo: "https://github.com/thiagoaffede/k9",
+    image: "/proyectos/k9.webp",
   },
   {
     title: "Contenedores — ERP",
@@ -264,7 +263,7 @@ export default function Home() {
 
             <h1 className="relative font-extrabold tracking-[-0.05em] leading-[0.85] text-[clamp(3.5rem,13vw,12rem)]">
               <span className="sr-only">Thiago Affede, </span>
-              <span className="block">Full-stack</span>
+              <span className="block">Full-stack</span>{" "}
               <span className="block text-right">
                 Developer<span className="text-accent">.</span>
               </span>
@@ -420,7 +419,7 @@ export default function Home() {
                       {p.image && (
                         <img
                           src={p.image}
-                          alt={`Captura del sitio de ${p.title}`}
+                          alt={`Captura de ${p.title}`}
                           width={960}
                           height={600}
                           loading="lazy"
