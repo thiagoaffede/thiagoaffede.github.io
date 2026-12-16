@@ -1,0 +1,120 @@
+"use client";
+
+import { useState, FormEvent } from "react";
+
+type FormState = "idle" | "sending" | "sent" | "error";
+
+const inputClass =
+  "w-full px-4 py-3 rounded-lg bg-surface-800 border border-surface-600 text-white text-sm placeholder-surface-300 outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 transition-colors";
+
+export default function ContactForm() {
+  const [formState, setFormState] = useState<FormState>("idle");
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setFormState("sending");
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    data.append("_captcha", "false");
+    data.append("_subject", "Nuevo mensaje desde el portfolio");
+
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/thiagoaffede@hotmail.com", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setFormState("sent");
+      form.reset();
+      setTimeout(() => setFormState("idle"), 5000);
+    } catch {
+      setFormState("error");
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label htmlFor="name" className="block text-sm font-medium text-surface-200 mb-1.5">
+            Nombre
+          </label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            required
+            autoComplete="name"
+            placeholder="Tu nombre"
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label htmlFor="email" className="block text-sm font-medium text-surface-200 mb-1.5">
+            Email
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            placeholder="tu@email.com"
+            className={inputClass}
+          />
+        </div>
+      </div>
+      <div>
+        <label htmlFor="message" className="block text-sm font-medium text-surface-200 mb-1.5">
+          Mensaje
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          required
+          rows={5}
+          placeholder="Contame de qué se trata..."
+          className={`${inputClass} resize-y`}
+        />
+      </div>
+      {/* Honeypot anti-spam: invisible para personas y lectores de pantalla */}
+      <input
+        type="text"
+        name="_honey"
+        className="hidden"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+      />
+      <button
+        type="submit"
+        disabled={formState === "sending"}
+        className="w-full py-3.5 bg-accent hover:bg-accent-hover disabled:opacity-60 text-white rounded-lg text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        {formState === "sending" ? (
+          <>
+            <span
+              className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"
+              aria-hidden="true"
+            />
+            Enviando...
+          </>
+        ) : (
+          "Enviar mensaje"
+        )}
+      </button>
+      <p role="status" aria-live="polite" className="text-sm text-center min-h-5">
+        {formState === "sent" && (
+          <span className="text-emerald-400">¡Mensaje enviado! Te respondo a la brevedad.</span>
+        )}
+        {formState === "error" && (
+          <span className="text-red-400">
+            No se pudo enviar el mensaje. Probá de nuevo o escribime por LinkedIn.
+          </span>
+        )}
+      </p>
+    </form>
+  );
+}

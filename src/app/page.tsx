@@ -1,6 +1,6 @@
-"use client";
+import ContactForm from "./contact-form";
 
-import { useState, FormEvent } from "react";
+const SITE_URL = "https://thiagoaffede.github.io";
 
 const projects = [
   {
@@ -56,7 +56,7 @@ const socials = [
     label: "GitHub",
     href: "https://github.com/thiagoaffede",
     icon: (
-      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12 24 5.37 18.63 0 12 0z" />
       </svg>
     ),
@@ -65,62 +65,59 @@ const socials = [
     label: "LinkedIn",
     href: "https://linkedin.com/in/thiagoaffede",
     icon: (
-      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
       </svg>
     ),
   },
-
 ];
 
 export default function Home() {
-  const [formState, setFormState] = useState<"idle" | "sending" | "sent">("idle");
-
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setFormState("sending");
-
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    data.append("_captcha", "false");
-
-    try {
-      const res = await fetch("https://formsubmit.co/ajax/thiagoaffede@hotmail.com", {
-        method: "POST",
-        body: data,
-      });
-      if (res.ok) {
-        setFormState("sent");
-        form.reset();
-        setTimeout(() => setFormState("idle"), 4000);
-      }
-    } catch {
-      setFormState("idle");
-      alert("Error al enviar. Intenta de nuevo.");
-    }
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Thiago Affede",
+    url: SITE_URL,
+    jobTitle: "Full-stack developer",
+    address: { "@type": "PostalAddress", addressLocality: "Bahía Blanca", addressCountry: "AR" },
+    knowsAbout: skills.map((s) => s.name),
+    sameAs: socials.map((s) => s.href),
   };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-accent focus:text-white"
+      >
+        Saltar al contenido
+      </a>
+
       {/* NAV */}
-      <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-surface-900/70 border-b border-surface-700/50">
+      <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-surface-900/70 border-b border-surface-700/50">
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-          <span className="text-lg font-bold tracking-tight">
-            TA<span className="text-accent">.</span>
-          </span>
-          <div className="flex gap-6 text-sm font-medium text-surface-300">
+          <a href="#" className="text-lg font-bold tracking-tight" aria-label="Thiago Affede, volver al inicio">
+            TA<span className="text-accent-hover">.</span>
+          </a>
+          <nav aria-label="Principal" className="flex gap-4 sm:gap-6 text-sm font-medium text-surface-200">
             <a href="#projects" className="hover:text-white transition-colors">Proyectos</a>
             <a href="#skills" className="hover:text-white transition-colors">Skills</a>
             <a href="#contact" className="hover:text-white transition-colors">Contacto</a>
-          </div>
+          </nav>
         </div>
-      </nav>
+      </header>
+
+      <main id="main">
 
       {/* HERO */}
       <section className="min-h-screen flex items-center justify-center px-6 pt-16">
         <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 border border-surface-600 rounded-full px-4 py-1.5 text-xs text-surface-300 mb-8">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="inline-flex items-center gap-2 border border-surface-600 rounded-full px-4 py-1.5 text-xs text-surface-200 mb-8">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 motion-safe:animate-pulse" aria-hidden="true" />
             Disponible para proyectos
           </div>
           <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-tight mb-6">
@@ -143,7 +140,7 @@ export default function Home() {
               className="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white px-7 py-3 rounded-lg text-sm font-semibold transition-all duration-300"
             >
               Ver proyectos
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
             </a>
@@ -158,83 +155,81 @@ export default function Home() {
       </section>
 
       {/* PROJECTS */}
-      <section id="projects" className="py-24 px-6">
+      <section id="projects" className="py-24 px-6 scroll-mt-16">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16">
-            <span className="text-xs font-semibold tracking-widest uppercase text-accent">Portfolio</span>
+            <span className="text-xs font-semibold tracking-widest uppercase text-accent-hover">Portfolio</span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mt-3 mb-4">Proyectos</h2>
-            <p className="text-surface-400 max-w-lg mx-auto">
+            <p className="text-surface-300 max-w-lg mx-auto">
               Startups y sistemas que he construido de punta a punta.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {projects.map((p, i) =>
-              p.href ? (
+            {projects.map((p) => {
+              const content = (
+                <>
+                  <div className="flex items-center gap-3 mb-3">
+                    <div
+                      className="w-10 h-10 shrink-0 rounded-lg bg-surface-700 flex items-center justify-center text-lg group-hover:bg-accent/20 transition-colors"
+                      aria-hidden="true"
+                    >
+                      {p.icon}
+                    </div>
+                    <h3 className="font-semibold text-white group-hover:text-accent-hover transition-colors leading-tight">
+                      {p.title}
+                    </h3>
+                  </div>
+                  <p className="text-sm text-surface-300 leading-relaxed mb-4">{p.desc}</p>
+                  <ul className="flex flex-wrap gap-1.5" aria-label="Tecnologías">
+                    {p.tags.map((t) => (
+                      <li
+                        key={t}
+                        className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-surface-700 text-surface-200"
+                      >
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                  {p.href && (
+                    <span className="inline-flex items-center gap-1 mt-4 text-xs font-semibold text-accent-hover">
+                      Ver sitio
+                      <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M14 5h5v5M19 5l-9 9M5 7v12h12" />
+                      </svg>
+                    </span>
+                  )}
+                </>
+              );
+              const cardClass =
+                "group flex flex-col p-5 rounded-xl border border-surface-700 bg-surface-800/50 transition-all duration-300";
+              return p.href ? (
                 <a
-                  key={i}
+                  key={p.title}
                   href={p.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block p-5 rounded-xl border border-surface-700 bg-surface-800/50 hover:border-surface-500 hover:bg-surface-800 transition-all duration-300"
+                  className={`${cardClass} hover:border-surface-500 hover:bg-surface-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
                 >
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 rounded-lg bg-surface-700 flex items-center justify-center text-lg group-hover:bg-accent/20 transition-colors">
-                      {p.icon}
-                    </div>
-                    <h3 className="font-semibold text-white group-hover:text-accent transition-colors leading-tight">
-                      {p.title}
-                    </h3>
-                  </div>
-                  <p className="text-sm text-surface-400 leading-relaxed mb-4">{p.desc}</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {p.tags.map((t) => (
-                      <span
-                        key={t}
-                        className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-surface-700 text-surface-300"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+                  {content}
+                  <span className="sr-only"> (se abre en una pestaña nueva)</span>
                 </a>
               ) : (
-                <div
-                  key={i}
-                  className="group block p-5 rounded-xl border border-surface-700 bg-surface-800/50 cursor-default transition-all duration-300"
-                >
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 rounded-lg bg-surface-700 flex items-center justify-center text-lg transition-colors">
-                      {p.icon}
-                    </div>
-                    <h3 className="font-semibold text-white leading-tight">
-                      {p.title}
-                    </h3>
-                  </div>
-                  <p className="text-sm text-surface-400 leading-relaxed mb-4">{p.desc}</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {p.tags.map((t) => (
-                      <span
-                        key={t}
-                        className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-surface-700 text-surface-300"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )
-            )}
+                <article key={p.title} className={cardClass}>
+                  {content}
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* SKILLS */}
-      <section id="skills" className="py-24 px-6 bg-surface-800/30">
+      <section id="skills" className="py-24 px-6 bg-surface-800/30 scroll-mt-16">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
-            <span className="text-xs font-semibold tracking-widest uppercase text-accent">Tecnologías</span>
+            <span className="text-xs font-semibold tracking-widest uppercase text-accent-hover">Tecnologías</span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mt-3 mb-4">Skills</h2>
-            <p className="text-surface-400 max-w-lg mx-auto">
+            <p className="text-surface-300 max-w-lg mx-auto">
               Tecnologías y herramientas que uso en el día a día.
             </p>
           </div>
@@ -247,12 +242,14 @@ export default function Home() {
                 <div className="w-10 h-10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                   <img
                     src={`https://cdn.simpleicons.org/${s.icon}/ffffff`}
-                    alt={s.name}
+                    alt=""
+                    width={32}
+                    height={32}
                     className="w-8 h-8 opacity-70 group-hover:opacity-100 transition-all duration-300"
                     loading="lazy"
                   />
                 </div>
-                <span className="text-sm font-medium text-surface-400 group-hover:text-white transition-colors text-center">
+                <span className="text-sm font-medium text-surface-200 group-hover:text-white transition-colors text-center">
                   {s.name}
                 </span>
               </div>
@@ -262,76 +259,17 @@ export default function Home() {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="py-24 px-6">
+      <section id="contact" className="py-24 px-6 scroll-mt-16">
         <div className="max-w-xl mx-auto">
           <div className="text-center mb-14">
-            <span className="text-xs font-semibold tracking-widest uppercase text-accent">Contacto</span>
+            <span className="text-xs font-semibold tracking-widest uppercase text-accent-hover">Contacto</span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mt-3 mb-4">Hablemos</h2>
-            <p className="text-surface-400 max-w-md mx-auto">
+            <p className="text-surface-300 max-w-md mx-auto">
               Si tenés un proyecto en mente o querés saber más sobre mi trabajo, escribime.
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-surface-300 mb-1.5">
-                  Nombre
-                </label>
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  required
-                  placeholder="Tu nombre"
-                  className="w-full px-4 py-3 rounded-lg bg-surface-800 border border-surface-600 text-white text-sm placeholder-surface-400 outline-none focus:border-accent transition-colors"
-                />
-              </div>
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-surface-300 mb-1.5">
-                  Email
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  placeholder="tu@email.com"
-                  className="w-full px-4 py-3 rounded-lg bg-surface-800 border border-surface-600 text-white text-sm placeholder-surface-400 outline-none focus:border-accent transition-colors"
-                />
-              </div>
-            </div>
-            <div>
-              <label htmlFor="message" className="block text-sm font-medium text-surface-300 mb-1.5">
-                Mensaje
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                required
-                rows={5}
-                placeholder="Contame de qué se trata..."
-                className="w-full px-4 py-3 rounded-lg bg-surface-800 border border-surface-600 text-white text-sm placeholder-surface-400 outline-none focus:border-accent transition-colors resize-y"
-              />
-            </div>
-            <input type="text" name="_honey" className="hidden" />
-            <button
-              type="submit"
-              disabled={formState === "sending"}
-              className="w-full py-3.5 bg-accent hover:bg-accent-hover disabled:opacity-60 text-white rounded-lg text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2"
-            >
-              {formState === "sending" ? (
-                <>
-                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  Enviando...
-                </>
-              ) : formState === "sent" ? (
-                "✓ Mensaje enviado!"
-              ) : (
-                "Enviar mensaje"
-              )}
-            </button>
-          </form>
+          <ContactForm />
 
           <div className="flex justify-center gap-4 mt-10">
             {socials.map((s) => (
@@ -341,7 +279,7 @@ export default function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="w-12 h-12 rounded-full border border-surface-600 bg-surface-800/50 flex items-center justify-center text-surface-400 hover:border-accent hover:text-accent hover:bg-accent/10 transition-all duration-300"
+                className="w-12 h-12 rounded-full border border-surface-600 bg-surface-800/50 flex items-center justify-center text-surface-200 hover:border-accent hover:text-accent hover:bg-accent/10 transition-all duration-300"
               >
                 {s.icon}
               </a>
@@ -350,9 +288,11 @@ export default function Home() {
         </div>
       </section>
 
+      </main>
+
       {/* FOOTER */}
       <footer className="py-8 px-6 border-t border-surface-800">
-        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-surface-500">
+        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-surface-300">
           <span>© {new Date().getFullYear()} Thiago Affede</span>
 
         </div>
