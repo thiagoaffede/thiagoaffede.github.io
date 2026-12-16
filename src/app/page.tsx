@@ -7,9 +7,10 @@ type Project = {
   desc: string;
   tags: string[];
   icon: string;
-  status?: "En producción" | "En desarrollo";
+  status?: "En producción" | "En desarrollo" | "Startup en desarrollo" | "Funcionando, en desarrollo";
   site?: string;
   repo?: string;
+  image?: string;
 };
 
 const featured = {
@@ -21,8 +22,12 @@ const featured = {
     "Tests con Vitest sobre Postgres en memoria",
   ],
   tags: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle", "Tailwind", "Vitest", "PWA"],
-  repo: "https://github.com/thiagoaffede/finanzas-pwa",
   image: "/proyectos/pila.webp",
+  phones: [
+    { src: "/proyectos/pila-inicio.webp", alt: "Pila en el celu: cuánto podés gastar hoy" },
+    { src: "/proyectos/pila-presupuesto.webp", alt: "Pila en el celu: presupuesto y vencimientos" },
+    { src: "/proyectos/pila-reporte.webp", alt: "Pila en el celu: reporte mensual con inflación" },
+  ],
 };
 
 const projects: Project[] = [
@@ -49,41 +54,44 @@ const projects: Project[] = [
     icon: "🪞",
     status: "En producción",
     site: "https://www.qzero.pt/",
+    image: "/proyectos/qzero.webp",
   },
   {
     title: "Qzero SyS — ERP Climatización",
     desc: "ERP para Qzero Energy Building: productos, stock, hojas de obra, cuadros de potencia, encomiendas, precios y tickets de soporte, con API REST y exportación a PDF y Excel.",
     tags: ["Laravel", "PHP", "Blade", "MySQL", "DOMPDF", "PhpSpreadsheet"],
     icon: "⚡",
+    status: "En producción",
   },
   {
-    title: "ZYNC — Landing de marca",
-    desc: "Sitio oficial de una marca argentina de climatización por infrarrojos: catálogo con especificaciones, formulario de presupuesto, SEO y deploy automático.",
+    title: "ZYNC — Climatización inteligente",
+    desc: "Mi marca propia de calefacción por infrarrojos, importada de Corea. Diseñé y desarrollé el sitio: catálogo con especificaciones, formulario de presupuesto, SEO y deploy automático.",
     tags: ["Astro", "Tailwind", "Cloudflare Pages"],
     icon: "🔥",
     status: "En producción",
     site: "https://zync.ar",
+    image: "/proyectos/zync.webp",
   },
   {
     title: "Slant Garage — Taller mecánico",
     desc: "Gestión para un taller: clientes, vehículos, presupuestos y órdenes de trabajo. Lee el PDF oficial de precios de ATAIA y calcula la mano de obra según marca, modelo, año y motor.",
     tags: ["Next.js", "TypeScript", "Supabase", "PDF.js"],
     icon: "🔩",
-    status: "En desarrollo",
+    status: "Funcionando, en desarrollo",
   },
   {
     title: "Fixaro — Marketplace",
     desc: "Marketplace inverso de servicios del hogar: publicás tu problema y profesionales cercanos te mandan presupuesto. Geolocalización con privacidad y chat integrado.",
     tags: ["Laravel", "PHP", "Livewire", "Alpine.js", "MySQL", "OpenStreetMap"],
     icon: "🔧",
-    status: "En desarrollo",
+    status: "Startup en desarrollo",
   },
 ];
 
 const experience = [
   {
     role: "Soporte técnico N2",
-    place: "Megatech",
+    place: "Megatech, para TGS",
     when: "Actualidad",
     desc: "Resolución de incidentes escalados, diagnóstico de fallas y atención a usuarios.",
   },
@@ -166,7 +174,9 @@ const StatusBadge = ({ status }: { status: Project["status"] }) =>
       className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${
         status === "En producción"
           ? "border-emerald-500/40 text-emerald-300 bg-emerald-500/10"
-          : "border-amber-500/40 text-amber-200 bg-amber-500/10"
+          : status === "Funcionando, en desarrollo"
+            ? "border-sky-500/40 text-sky-200 bg-sky-500/10"
+            : "border-amber-500/40 text-amber-200 bg-amber-500/10"
       }`}
     >
       {status}
@@ -262,7 +272,7 @@ export default function Home() {
 
             {/* Destacado */}
             <article className="grid md:grid-cols-2 gap-0 rounded-2xl border border-surface-700 bg-surface-800/50 overflow-hidden mb-6">
-              <div className="bg-surface-700/40 p-4 sm:p-6 flex items-center">
+              <div className="bg-surface-700/40 p-4 sm:p-6 flex flex-col justify-center gap-4">
                 <img
                   src={featured.image}
                   alt="Tablero de Pila en la compu: cuánto podés gastar hoy, calendario y estudio del día"
@@ -271,6 +281,19 @@ export default function Home() {
                   loading="lazy"
                   className="w-full h-auto rounded-lg shadow-2xl shadow-black/40"
                 />
+                <div className="grid grid-cols-3 gap-3">
+                  {featured.phones.map((ph) => (
+                    <img
+                      key={ph.src}
+                      src={ph.src}
+                      alt={ph.alt}
+                      width={300}
+                      height={649}
+                      loading="lazy"
+                      className="w-full h-auto rounded-xl shadow-xl shadow-black/40"
+                    />
+                  ))}
+                </div>
               </div>
               <div className="p-6 sm:p-8 flex flex-col">
                 <div className="flex items-center gap-2 mb-3">
@@ -278,7 +301,7 @@ export default function Home() {
                     Proyecto destacado
                   </span>
                   <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full border border-surface-500 text-surface-200">
-                    Código abierto
+                    Proyecto propio
                   </span>
                 </div>
                 <h3 className="text-2xl font-bold text-white mb-3">{featured.title}</h3>
@@ -292,18 +315,29 @@ export default function Home() {
                   ))}
                 </ul>
                 <Tags tags={featured.tags} />
-                <div className="flex gap-4 mt-5">
-                  <ExtLink href={featured.repo} label="Ver código" context={featured.title} />
-                </div>
               </div>
             </article>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {projects.map((p) => (
+            {[projects.filter((p) => p.image), projects.filter((p) => !p.image)].map((group, gi) => (
+            <div
+              key={gi}
+              className={`grid grid-cols-1 md:grid-cols-2 gap-5 ${gi === 0 ? "mb-5" : "lg:grid-cols-3"}`}
+            >
+              {group.map((p) => (
                 <article
                   key={p.title}
                   className="flex flex-col p-5 rounded-xl border border-surface-700 bg-surface-800/50 hover:border-surface-500 transition-colors duration-300"
                 >
+                  {p.image && (
+                    <img
+                      src={p.image}
+                      alt={`Captura del sitio de ${p.title}`}
+                      width={960}
+                      height={600}
+                      loading="lazy"
+                      className="w-full h-auto rounded-lg mb-4 border border-surface-700"
+                    />
+                  )}
                   <div className="flex items-start gap-3 mb-3">
                     <div
                       className="w-10 h-10 shrink-0 rounded-lg bg-surface-700 flex items-center justify-center text-lg"
@@ -327,8 +361,9 @@ export default function Home() {
                 </article>
               ))}
             </div>
+            ))}
             <p className="text-center text-sm text-surface-300 mt-8">
-              Los proyectos sin link son de clientes y su código es privado. Si querés ver algo en particular,{" "}
+              Los proyectos sin link son de clientes o propios con código privado. Si querés ver algo en particular,{" "}
               <a href="#contact" className="text-accent-hover hover:text-white underline underline-offset-4">
                 escribime
               </a>
