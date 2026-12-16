@@ -2,6 +2,9 @@
 
 import { useState, FormEvent } from "react";
 
+// Clave pública de Web3Forms (está pensada para ir en el frontend). Vacía = se usa FormSubmit.
+const WEB3FORMS_KEY = "1520eb37-acb5-4a80-a9dd-6dab9f17bae5";
+
 type FormState = "idle" | "sending" | "sent" | "error";
 
 const inputClass =
@@ -16,16 +19,27 @@ export default function ContactForm() {
 
     const form = e.currentTarget;
     const data = new FormData(form);
-    data.append("_captcha", "false");
-    data.append("_subject", "Nuevo mensaje desde el portfolio");
+    const subject = "Nuevo mensaje desde el portfolio";
+    let endpoint = "https://formsubmit.co/ajax/thiagoaffede@hotmail.com";
+    if (WEB3FORMS_KEY) {
+      endpoint = "https://api.web3forms.com/submit";
+      data.append("access_key", WEB3FORMS_KEY);
+      data.append("subject", subject);
+      data.append("from_name", "Portfolio");
+      data.set("botcheck", (data.get("_honey") as string) || "");
+      data.delete("_honey");
+    } else {
+      data.append("_captcha", "false");
+      data.append("_subject", subject);
+    }
 
-    // FormSubmit a veces tarda mucho: si no responde en 15 s cortamos y mostramos el error
+    // Si el servicio no responde en 15 s cortamos y mostramos el error
     // en vez de dejar el botón en "Enviando..." indefinidamente.
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
 
     try {
-      const res = await fetch("https://formsubmit.co/ajax/thiagoaffede@hotmail.com", {
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { Accept: "application/json" },
         body: data,
