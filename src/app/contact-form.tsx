@@ -5,7 +5,7 @@ import { useState, FormEvent } from "react";
 type FormState = "idle" | "sending" | "sent" | "error";
 
 const inputClass =
-  "w-full px-4 py-3 rounded-lg bg-surface-800 border border-surface-600 text-white text-sm placeholder-surface-300 outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 transition-colors";
+  "w-full px-4 py-3 rounded-none bg-card border border-line text-ink text-base placeholder-muted/70 outline-none focus-visible:border-ink focus-visible:ring-2 focus-visible:ring-accent/40 transition-colors";
 
 export default function ContactForm() {
   const [formState, setFormState] = useState<FormState>("idle");
@@ -38,7 +38,7 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-surface-200 mb-1.5">
+          <label htmlFor="name" className="block font-mono text-xs uppercase tracking-wider text-muted mb-2">
             Nombre
           </label>
           <input
@@ -52,7 +52,7 @@ export default function ContactForm() {
           />
         </div>
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-surface-200 mb-1.5">
+          <label htmlFor="email" className="block font-mono text-xs uppercase tracking-wider text-muted mb-2">
             Email
           </label>
           <input
@@ -67,7 +67,7 @@ export default function ContactForm() {
         </div>
       </div>
       <div>
-        <label htmlFor="message" className="block text-sm font-medium text-surface-200 mb-1.5">
+        <label htmlFor="message" className="block font-mono text-xs uppercase tracking-wider text-muted mb-2">
           Mensaje
         </label>
         <textarea
@@ -91,7 +91,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={formState === "sending"}
-        className="w-full py-3.5 bg-accent hover:bg-accent-hover disabled:opacity-60 text-white rounded-lg text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="w-full py-4 bg-ink hover:bg-accent disabled:opacity-60 text-white text-sm font-semibold transition-colors duration-300 flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         {formState === "sending" ? (
           <>
@@ -102,15 +102,15 @@ export default function ContactForm() {
             Enviando...
           </>
         ) : (
-          "Enviar mensaje"
+          "Enviar mensaje →"
         )}
       </button>
       <p role="status" aria-live="polite" className="text-sm text-center min-h-5">
         {formState === "sent" && (
-          <span className="text-emerald-400">¡Mensaje enviado! Te respondo a la brevedad.</span>
+          <span className="text-emerald-700">¡Mensaje enviado! Te respondo a la brevedad.</span>
         )}
         {formState === "error" && (
-          <span className="text-red-400">
+          <span className="text-red-700">
             No se pudo enviar el mensaje. Probá de nuevo o escribime por LinkedIn.
           </span>
         )}
