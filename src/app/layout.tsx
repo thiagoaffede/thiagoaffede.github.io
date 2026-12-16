@@ -4,7 +4,7 @@ import "./globals.css";
 const SITE_URL = "https://thiagoaffede.github.io";
 const TITLE = "Thiago Affede | Full-stack developer";
 const DESCRIPTION =
-  "Full-stack developer de Bahía Blanca, Argentina. Construyo ERPs, marketplaces y plataformas web con React, Next.js, Laravel y TypeScript.";
+  "Full-stack developer de Bahía Blanca, Argentina. Sistemas a medida para negocios (ERPs, marketplaces y apps web) con React, Next.js, Laravel y TypeScript. Disponible para freelance.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
