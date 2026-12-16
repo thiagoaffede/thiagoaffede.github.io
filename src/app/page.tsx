@@ -2,53 +2,110 @@ import ContactForm from "./contact-form";
 
 const SITE_URL = "https://thiagoaffede.github.io";
 
-const projects = [
+type Project = {
+  title: string;
+  desc: string;
+  tags: string[];
+  icon: string;
+  status?: "En producción" | "En desarrollo";
+  site?: string;
+  repo?: string;
+};
+
+const featured = {
+  title: "Pila — Finanzas personales",
+  desc: "App instalable (PWA) para manejar la plata en pesos con la inflación en cuenta: cuánto podés gastar hoy, vencimientos, cuotas, presupuestos y si tu sueldo le gana al IPC. Los índices (IPC, ICL) y las escalas salariales de Comercio se actualizan solos desde fuentes oficiales, lee boletas en PDF y funciona sin conexión. También organiza la facu y el súper.",
+  highlights: [
+    "Datos oficiales automáticos (IPC, ICL, escalas FAECYS)",
+    "Lectura de PDFs y fotos de boletas, con IA opcional",
+    "Tests con Vitest sobre Postgres en memoria",
+  ],
+  tags: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle", "Tailwind", "Vitest", "PWA"],
+  repo: "https://github.com/thiagoaffede/finanzas-pwa",
+  image: "/proyectos/pila.webp",
+};
+
+const projects: Project[] = [
   {
     title: "K9 — Gestión Canina",
-    desc: "Sistema completo para unidades caninas militares y policiales. Gestiona perros, vacunas, controles veterinarios, alimentación, entrenamiento, incidentes y asignación de guías con roles de acceso.",
-    tags: ["Node.js", "React", "Express", "PostgreSQL", "Supabase", "Tailwind"],
+    desc: "Sistema para la Sección Canes de una unidad policial. Reemplazó el registro en papel: perros, vacunas, controles veterinarios, entrenamiento, incidentes y guías, con roles y auditoría de cada acción.",
+    tags: ["React", "Node.js", "Express", "PostgreSQL", "Supabase", "Tailwind"],
     icon: "🐾",
+    status: "En producción",
+    site: "https://seccioncanes.com",
+    repo: "https://github.com/thiagoaffede/k9",
   },
   {
     title: "Contenedores — ERP",
-    desc: "Sistema de gestión para alquiler de contenedores. Maneja pedidos, obradores, liquidaciones automáticas con prorrateo, choferes y clientes. En producción en Bahía Blanca, Argentina.",
+    desc: "Sistema de gestión para alquiler de contenedores. Pedidos, obradores, liquidaciones automáticas con prorrateo, choferes y clientes. Lo usa una empresa de Bahía Blanca todos los días.",
     tags: ["VB.NET", "ASP.NET", "SQL Server", "Bootstrap", "jQuery"],
     icon: "🗄️",
+    status: "En producción",
   },
   {
-    title: "Fixaro — Marketplace",
-    desc: "Plataforma inversa de servicios del hogar. Los usuarios publican su problema y profesionales cercanos responden con presupuestos. Geolocalización con privacidad y chat integrado.",
-    tags: ["Laravel", "PHP", "Livewire", "Alpine.js", "MySQL", "OpenStreetMap"],
-    icon: "🔧",
+    title: "Qzero Energy Building",
+    desc: "Sitio con configurador interactivo de espejos touch: vista previa en tiempo real, selección de temperatura LED y pedido de presupuesto por email.",
+    tags: ["Next.js", "React 19", "TypeScript", "Tailwind", "Nodemailer"],
+    icon: "🪞",
+    status: "En producción",
+    site: "https://www.qzero.pt/",
   },
   {
     title: "Qzero SyS — ERP Climatización",
-    desc: "ERP completo para Qzero Energy Building. Gestiona productos, stock, hojas de obra, cuadros de potencia, encomiendas, precios y tickets de soporte con API REST.",
+    desc: "ERP para Qzero Energy Building: productos, stock, hojas de obra, cuadros de potencia, encomiendas, precios y tickets de soporte, con API REST y exportación a PDF y Excel.",
     tags: ["Laravel", "PHP", "Blade", "MySQL", "DOMPDF", "PhpSpreadsheet"],
     icon: "⚡",
   },
   {
-    title: "Qzero Energy Building",
-    desc: "Plataforma web con configurador interactivo de espejos touch. Vista previa en tiempo real, selección de temperatura LED, y sistema de presupuestos por email.",
-    tags: ["Next.js", "React 19", "TypeScript", "Tailwind", "Nodemailer"],
-    href: "https://www.qzero.pt/",
-    icon: "🪞",
+    title: "ZYNC — Landing de marca",
+    desc: "Sitio oficial de una marca argentina de climatización por infrarrojos: catálogo con especificaciones, formulario de presupuesto, SEO y deploy automático.",
+    tags: ["Astro", "Tailwind", "Cloudflare Pages"],
+    icon: "🔥",
+    status: "En producción",
+    site: "https://zync.ar",
+  },
+  {
+    title: "Slant Garage — Taller mecánico",
+    desc: "Gestión para un taller: clientes, vehículos, presupuestos y órdenes de trabajo. Lee el PDF oficial de precios de ATAIA y calcula la mano de obra según marca, modelo, año y motor.",
+    tags: ["Next.js", "TypeScript", "Supabase", "PDF.js"],
+    icon: "🔩",
+    status: "En desarrollo",
+  },
+  {
+    title: "Fixaro — Marketplace",
+    desc: "Marketplace inverso de servicios del hogar: publicás tu problema y profesionales cercanos te mandan presupuesto. Geolocalización con privacidad y chat integrado.",
+    tags: ["Laravel", "PHP", "Livewire", "Alpine.js", "MySQL", "OpenStreetMap"],
+    icon: "🔧",
+    status: "En desarrollo",
   },
 ];
 
-const skills = [
-  { name: "React", icon: "react" },
-  { name: "Next.js", icon: "nextdotjs" },
-  { name: "TypeScript", icon: "typescript" },
-  { name: "JavaScript", icon: "javascript" },
-  { name: "Node.js", icon: "nodedotjs" },
-  { name: "Laravel", icon: "laravel" },
-  { name: "PHP", icon: "php" },
-  { name: "Tailwind CSS", icon: "tailwindcss" },
-  { name: ".NET / VB.NET", icon: "dotnet" },
-  { name: "PostgreSQL", icon: "postgresql" },
-  { name: "Git & GitHub", icon: "git" },
-  { name: "HTML & CSS", icon: "html5" },
+const experience = [
+  {
+    role: "Soporte técnico N2",
+    place: "Megatech",
+    when: "Actualidad",
+    desc: "Resolución de incidentes escalados, diagnóstico de fallas y atención a usuarios.",
+  },
+  {
+    role: "Desarrollador full-stack freelance",
+    place: "Proyectos propios y para clientes",
+    when: "~3 años",
+    desc: "Sistemas a medida de punta a punta: relevamiento, base de datos, desarrollo, deploy y soporte. Varios están en producción.",
+  },
+  {
+    role: "Auxiliar de sistemas",
+    place: "Shopping",
+    when: "",
+    desc: "Soporte a usuarios, mantenimiento de equipos y redes.",
+  },
+];
+
+const stack = [
+  { group: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "Astro", "HTML y CSS"] },
+  { group: "Backend", items: ["Node.js", "Express", "Laravel", "PHP", ".NET / VB.NET"] },
+  { group: "Datos", items: ["PostgreSQL", "MySQL", "SQL Server", "Supabase", "Drizzle ORM"] },
+  { group: "Herramientas", items: ["Git y GitHub", "Vercel", "Cloudflare", "Vitest"] },
 ];
 
 const socials = [
@@ -72,6 +129,50 @@ const socials = [
   },
 ];
 
+const sectionHead = (kicker: string, title: string, sub: string) => (
+  <div className="text-center mb-14">
+    <span className="text-xs font-semibold tracking-widest uppercase text-accent-hover">{kicker}</span>
+    <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mt-3 mb-4">{title}</h2>
+    <p className="text-surface-300 max-w-lg mx-auto">{sub}</p>
+  </div>
+);
+
+const Tags = ({ tags }: { tags: string[] }) => (
+  <ul className="flex flex-wrap gap-1.5" aria-label="Tecnologías">
+    {tags.map((t) => (
+      <li key={t} className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-surface-700 text-surface-200">
+        {t}
+      </li>
+    ))}
+  </ul>
+);
+
+const linkClass =
+  "inline-flex items-center gap-1 text-xs font-semibold text-accent-hover hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded";
+
+const ExtLink = ({ href, label, context }: { href: string; label: string; context: string }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+    {label}
+    <span className="sr-only"> de {context} (se abre en una pestaña nueva)</span>
+    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M14 5h5v5M19 5l-9 9M5 7v12h12" />
+    </svg>
+  </a>
+);
+
+const StatusBadge = ({ status }: { status: Project["status"] }) =>
+  status ? (
+    <span
+      className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${
+        status === "En producción"
+          ? "border-emerald-500/40 text-emerald-300 bg-emerald-500/10"
+          : "border-amber-500/40 text-amber-200 bg-amber-500/10"
+      }`}
+    >
+      {status}
+    </span>
+  ) : null;
+
 export default function Home() {
   const personJsonLd = {
     "@context": "https://schema.org",
@@ -80,7 +181,7 @@ export default function Home() {
     url: SITE_URL,
     jobTitle: "Full-stack developer",
     address: { "@type": "PostalAddress", addressLocality: "Bahía Blanca", addressCountry: "AR" },
-    knowsAbout: skills.map((s) => s.name),
+    knowsAbout: stack.flatMap((g) => g.items),
     sameAs: socials.map((s) => s.href),
   };
 
@@ -105,196 +206,218 @@ export default function Home() {
           </a>
           <nav aria-label="Principal" className="flex gap-4 sm:gap-6 text-sm font-medium text-surface-200">
             <a href="#projects" className="hover:text-white transition-colors">Proyectos</a>
-            <a href="#skills" className="hover:text-white transition-colors">Skills</a>
+            <a href="#about" className="hover:text-white transition-colors">Sobre mí</a>
             <a href="#contact" className="hover:text-white transition-colors">Contacto</a>
           </nav>
         </div>
       </header>
 
       <main id="main">
-
-      {/* HERO */}
-      <section className="min-h-screen flex items-center justify-center px-6 pt-16">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 border border-surface-600 rounded-full px-4 py-1.5 text-xs text-surface-200 mb-8">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 motion-safe:animate-pulse" aria-hidden="true" />
-            Disponible para proyectos
-          </div>
-          <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-tight mb-6">
-            Hola, soy{" "}
-            <span className="bg-gradient-to-r from-accent to-purple-400 bg-clip-text text-transparent">
-              Thiago Affede
-            </span>
-          </h1>
-          <p className="text-lg sm:text-xl text-surface-300 max-w-2xl mx-auto leading-relaxed mb-10">
-            Full-stack developer y creador de startups. Construyo sistemas web completos — desde
-            ERPs y marketplaces hasta plataformas interactivas — con{" "}
-            <span className="text-white font-medium">React</span>,{" "}
-            <span className="text-white font-medium">Laravel</span> y{" "}
-            <span className="text-white font-medium">TypeScript</span>.
-            Cada proyecto es una nueva oportunidad de resolver problemas reales.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white px-7 py-3 rounded-lg text-sm font-semibold transition-all duration-300"
-            >
-              Ver proyectos
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 border border-surface-500 hover:border-surface-300 text-surface-300 hover:text-white px-7 py-3 rounded-lg text-sm font-semibold transition-all duration-300"
-            >
-              Contactar
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* PROJECTS */}
-      <section id="projects" className="py-24 px-6 scroll-mt-16">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-16">
-            <span className="text-xs font-semibold tracking-widest uppercase text-accent-hover">Portfolio</span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mt-3 mb-4">Proyectos</h2>
-            <p className="text-surface-300 max-w-lg mx-auto">
-              Startups y sistemas que he construido de punta a punta.
+        {/* HERO */}
+        <section className="min-h-[90vh] flex items-center justify-center px-6 pt-24 pb-16">
+          <div className="max-w-3xl mx-auto text-center">
+            <div className="inline-flex items-center gap-2 border border-surface-600 rounded-full px-4 py-1.5 text-xs text-surface-200 mb-8">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 motion-safe:animate-pulse" aria-hidden="true" />
+              Disponible para proyectos freelance
+            </div>
+            <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-tight mb-6">
+              Hola, soy{" "}
+              <span className="bg-gradient-to-r from-accent to-purple-400 bg-clip-text text-transparent">
+                Thiago Affede
+              </span>
+            </h1>
+            <p className="text-lg sm:text-xl text-surface-300 max-w-2xl mx-auto leading-relaxed mb-10">
+              Full-stack developer. Hace 3 años que desarrollo sistemas a medida para negocios reales
+              (ERPs, marketplaces y apps web) con{" "}
+              <span className="text-white font-medium">React</span>,{" "}
+              <span className="text-white font-medium">Next.js</span>,{" "}
+              <span className="text-white font-medium">Laravel</span> y{" "}
+              <span className="text-white font-medium">TypeScript</span>, y varios ya están en producción.
+              Tomo proyectos freelance y estoy abierto a sumarme a un equipo como desarrollador.
             </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white px-7 py-3 rounded-lg text-sm font-semibold transition-all duration-300"
+              >
+                Ver proyectos
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 border border-surface-500 hover:border-surface-300 text-surface-200 hover:text-white px-7 py-3 rounded-lg text-sm font-semibold transition-all duration-300"
+              >
+                Contactar
+              </a>
+            </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {projects.map((p) => {
-              const content = (
-                <>
-                  <div className="flex items-center gap-3 mb-3">
+        </section>
+
+        {/* PROJECTS */}
+        <section id="projects" className="py-24 px-6 scroll-mt-16">
+          <div className="max-w-5xl mx-auto">
+            {sectionHead("Portfolio", "Proyectos", "Sistemas que construí de punta a punta, la mayoría para clientes reales.")}
+
+            {/* Destacado */}
+            <article className="grid md:grid-cols-2 gap-0 rounded-2xl border border-surface-700 bg-surface-800/50 overflow-hidden mb-6">
+              <div className="bg-surface-700/40 p-4 sm:p-6 flex items-center">
+                <img
+                  src={featured.image}
+                  alt="Tablero de Pila en la compu: cuánto podés gastar hoy, calendario y estudio del día"
+                  width={1200}
+                  height={750}
+                  loading="lazy"
+                  className="w-full h-auto rounded-lg shadow-2xl shadow-black/40"
+                />
+              </div>
+              <div className="p-6 sm:p-8 flex flex-col">
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full border border-accent/50 text-accent-hover bg-accent/10">
+                    Proyecto destacado
+                  </span>
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full border border-surface-500 text-surface-200">
+                    Código abierto
+                  </span>
+                </div>
+                <h3 className="text-2xl font-bold text-white mb-3">{featured.title}</h3>
+                <p className="text-sm text-surface-300 leading-relaxed mb-4">{featured.desc}</p>
+                <ul className="text-sm text-surface-200 space-y-1.5 mb-5">
+                  {featured.highlights.map((h) => (
+                    <li key={h} className="flex gap-2">
+                      <span className="text-accent-hover" aria-hidden="true">✓</span>
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+                <Tags tags={featured.tags} />
+                <div className="flex gap-4 mt-5">
+                  <ExtLink href={featured.repo} label="Ver código" context={featured.title} />
+                </div>
+              </div>
+            </article>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {projects.map((p) => (
+                <article
+                  key={p.title}
+                  className="flex flex-col p-5 rounded-xl border border-surface-700 bg-surface-800/50 hover:border-surface-500 transition-colors duration-300"
+                >
+                  <div className="flex items-start gap-3 mb-3">
                     <div
-                      className="w-10 h-10 shrink-0 rounded-lg bg-surface-700 flex items-center justify-center text-lg group-hover:bg-accent/20 transition-colors"
+                      className="w-10 h-10 shrink-0 rounded-lg bg-surface-700 flex items-center justify-center text-lg"
                       aria-hidden="true"
                     >
                       {p.icon}
                     </div>
-                    <h3 className="font-semibold text-white group-hover:text-accent-hover transition-colors leading-tight">
-                      {p.title}
-                    </h3>
+                    <div>
+                      <h3 className="font-semibold text-white leading-tight mb-1">{p.title}</h3>
+                      <StatusBadge status={p.status} />
+                    </div>
                   </div>
-                  <p className="text-sm text-surface-300 leading-relaxed mb-4">{p.desc}</p>
-                  <ul className="flex flex-wrap gap-1.5" aria-label="Tecnologías">
-                    {p.tags.map((t) => (
-                      <li
-                        key={t}
-                        className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-surface-700 text-surface-200"
-                      >
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                  {p.href && (
-                    <span className="inline-flex items-center gap-1 mt-4 text-xs font-semibold text-accent-hover">
-                      Ver sitio
-                      <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M14 5h5v5M19 5l-9 9M5 7v12h12" />
-                      </svg>
-                    </span>
+                  <p className="text-sm text-surface-300 leading-relaxed mb-4 flex-1">{p.desc}</p>
+                  <Tags tags={p.tags} />
+                  {(p.site || p.repo) && (
+                    <div className="flex gap-4 mt-4">
+                      {p.site && <ExtLink href={p.site} label="Ver sitio" context={p.title} />}
+                      {p.repo && <ExtLink href={p.repo} label="Ver código" context={p.title} />}
+                    </div>
                   )}
-                </>
-              );
-              const cardClass =
-                "group flex flex-col p-5 rounded-xl border border-surface-700 bg-surface-800/50 transition-all duration-300";
-              return p.href ? (
+                </article>
+              ))}
+            </div>
+            <p className="text-center text-sm text-surface-300 mt-8">
+              Los proyectos sin link son de clientes y su código es privado. Si querés ver algo en particular,{" "}
+              <a href="#contact" className="text-accent-hover hover:text-white underline underline-offset-4">
+                escribime
+              </a>
+              .
+            </p>
+          </div>
+        </section>
+
+        {/* ABOUT */}
+        <section id="about" className="py-24 px-6 bg-surface-800/30 scroll-mt-16">
+          <div className="max-w-5xl mx-auto">
+            {sectionHead("Sobre mí", "Experiencia y stack", "De soporte técnico a construir los sistemas que antes ayudaba a mantener.")}
+            <div className="grid md:grid-cols-2 gap-10">
+              <div>
+                <h3 className="text-sm font-semibold tracking-widest uppercase text-surface-200 mb-5">Experiencia</h3>
+                <ol className="relative border-l border-surface-600 ml-2 space-y-8">
+                  {experience.map((e) => (
+                    <li key={e.role} className="pl-6 relative">
+                      <span
+                        className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-accent-hover"
+                        aria-hidden="true"
+                      />
+                      <p className="font-semibold text-white">{e.role}</p>
+                      <p className="text-sm text-surface-200">
+                        {e.place}
+                        {e.when && <span className="text-surface-300"> · {e.when}</span>}
+                      </p>
+                      <p className="text-sm text-surface-300 leading-relaxed mt-1.5">{e.desc}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold tracking-widest uppercase text-surface-200 mb-5">Stack</h3>
+                <dl className="space-y-5">
+                  {stack.map((g) => (
+                    <div key={g.group}>
+                      <dt className="text-sm font-semibold text-white mb-2">{g.group}</dt>
+                      <dd className="flex flex-wrap gap-2">
+                        {g.items.map((i) => (
+                          <span
+                            key={i}
+                            className="text-xs font-medium px-2.5 py-1 rounded-md border border-surface-600 bg-surface-800 text-surface-200"
+                          >
+                            {i}
+                          </span>
+                        ))}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section id="contact" className="py-24 px-6 scroll-mt-16">
+          <div className="max-w-xl mx-auto">
+            {sectionHead(
+              "Contacto",
+              "Hablemos",
+              "¿Tenés un proyecto para tu negocio o una búsqueda laboral? Escribime y te respondo a la brevedad.",
+            )}
+
+            <ContactForm />
+
+            <div className="flex justify-center gap-4 mt-10">
+              {socials.map((s) => (
                 <a
-                  key={p.title}
-                  href={p.href}
+                  key={s.label}
+                  href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${cardClass} hover:border-surface-500 hover:bg-surface-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
+                  aria-label={s.label}
+                  className="w-12 h-12 rounded-full border border-surface-600 bg-surface-800/50 flex items-center justify-center text-surface-200 hover:border-accent hover:text-accent-hover hover:bg-accent/10 transition-all duration-300"
                 >
-                  {content}
-                  <span className="sr-only"> (se abre en una pestaña nueva)</span>
+                  {s.icon}
                 </a>
-              ) : (
-                <article key={p.title} className={cardClass}>
-                  {content}
-                </article>
-              );
-            })}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* SKILLS */}
-      <section id="skills" className="py-24 px-6 bg-surface-800/30 scroll-mt-16">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-16">
-            <span className="text-xs font-semibold tracking-widest uppercase text-accent-hover">Tecnologías</span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mt-3 mb-4">Skills</h2>
-            <p className="text-surface-300 max-w-lg mx-auto">
-              Tecnologías y herramientas que uso en el día a día.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-            {skills.map((s) => (
-              <div
-                key={s.name}
-                className="flex flex-col items-center gap-4 p-6 rounded-xl border border-surface-700 bg-surface-800/50 hover:border-accent/40 hover:bg-surface-800 hover:shadow-[0_0_20px_-5px_rgba(99,102,241,0.15)] transition-all duration-300 group"
-              >
-                <div className="w-10 h-10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                  <img
-                    src={`https://cdn.simpleicons.org/${s.icon}/ffffff`}
-                    alt=""
-                    width={32}
-                    height={32}
-                    className="w-8 h-8 opacity-70 group-hover:opacity-100 transition-all duration-300"
-                    loading="lazy"
-                  />
-                </div>
-                <span className="text-sm font-medium text-surface-200 group-hover:text-white transition-colors text-center">
-                  {s.name}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CONTACT */}
-      <section id="contact" className="py-24 px-6 scroll-mt-16">
-        <div className="max-w-xl mx-auto">
-          <div className="text-center mb-14">
-            <span className="text-xs font-semibold tracking-widest uppercase text-accent-hover">Contacto</span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mt-3 mb-4">Hablemos</h2>
-            <p className="text-surface-300 max-w-md mx-auto">
-              Si tenés un proyecto en mente o querés saber más sobre mi trabajo, escribime.
-            </p>
-          </div>
-
-          <ContactForm />
-
-          <div className="flex justify-center gap-4 mt-10">
-            {socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={s.label}
-                className="w-12 h-12 rounded-full border border-surface-600 bg-surface-800/50 flex items-center justify-center text-surface-200 hover:border-accent hover:text-accent hover:bg-accent/10 transition-all duration-300"
-              >
-                {s.icon}
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
+        </section>
       </main>
 
       {/* FOOTER */}
       <footer className="py-8 px-6 border-t border-surface-800">
-        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-surface-300">
-          <span>© {new Date().getFullYear()} Thiago Affede</span>
-
+        <div className="max-w-5xl mx-auto text-center text-sm text-surface-300">
+          © {new Date().getFullYear()} Thiago Affede
         </div>
       </footer>
     </>
