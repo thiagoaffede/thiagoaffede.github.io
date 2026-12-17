@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const SITE_URL = "https://thiagoaffede.github.io";
+const SITE_URL = "https://affede.online";
 const TITLE = "Thiago Affede | Full-stack developer";
 const DESCRIPTION =
   "Full-stack developer de Bahía Blanca, Argentina. Sistemas a medida para negocios (ERPs, marketplaces y apps web) con React, Next.js, Laravel y TypeScript. Disponible para freelance.";
