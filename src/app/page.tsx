@@ -1,7 +1,7 @@
 import ContactForm from "./contact-form";
 import { HoverPreview, Reveal, RisingWordmark, ScrollWords, Spotlight, StackedServices } from "./motion";
 
-const SITE_URL = "https://thiagoaffede.github.io";
+const SITE_URL = "https://affede.online";
 
 type Project = {
   title: string;
